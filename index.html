@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTERIOR ART | We Design Spaces That Live</title>
+    
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital@1&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #050505; 
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 50px 20px 30px;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* --- طبقة الخلفية المتحركة --- */
+        .bg-layer {
+            position: fixed;
+            top: -5%;
+            left: -5%;
+            width: 110%;
+            height: 110%;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1; 
+            transition: transform 0.1s ease-out; 
+        }
+
+        /* --- قسم الشعار العلوي --- */
+        .logo-container {
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-img {
+            width: 200px; 
+            height: auto;
+            margin-bottom: 15px;
+            /* تأثير توهج قوي ومضاعف (طبقتين من الإضاءة) */
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 40px rgba(255, 255, 255, 0.5));
+        }
+
+        .brand-name {
+            font-size: 16px; 
+            letter-spacing: 14px; 
+            margin-left: 14px; 
+            font-weight: 300;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .divider-dot {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        .divider-dot::before, .divider-dot::after {
+            content: '';
+            height: 1px;
+            width: 40px;
+            background-color: rgba(255, 255, 255, 0.3);
+            margin: 0 10px;
+        }
+
+        .divider-dot .dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            /* إضافة وهج صغير للنقطة كمان لتتناسق مع اللوغو */
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+        }
+
+        .tagline {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 18px;
+            color: #dcdcdc;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        /* --- قسم الأزرار --- */
+        .links-container {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .link-button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: rgba(255, 255, 255, 0.03); 
+            backdrop-filter: blur(10px); 
+            border: 1px solid rgba(255, 255, 255, 0.4); 
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 24px;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .link-button:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #ffffff;
+            transform: translateY(-2px);
+            /* إضافة إضاءة خفيفة للزر عند تمرير الماوس */
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .link-button .icon {
+            font-size: 20px;
+            width: 30px;
+            text-align: left;
+            color: #ffffff;
+        }
+
+        .link-button .text-content {
+            flex-grow: 1;
+            text-align: left;
+            padding-left: 10px;
+        }
+
+        .link-button .title {
+            font-size: 15px;
+            font-weight: 500;
+            display: block;
+        }
+
+        .link-button .subtitle {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 4px;
+            display: block;
+            font-weight: 300;
+        }
+
+        .link-button .arrow {
+            font-size: 14px;
+            width: 20px;
+            text-align: right;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* --- قسم الفوتر (السفلي) --- */
+        .footer-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 50px 0 30px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .footer-divider::before, .footer-divider::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .footer-logo-small {
+            width: 20px;
+            height: auto;
+            margin: 0 15px;
+            /* إضافة إضاءة للوغو الصغير بالأسفل */
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
+        }
+
+        .social-footer {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-circle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .social-circle:hover {
+            background-color: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-brand {
+            font-size: 12px;
+            letter-spacing: 6px;
+            font-weight: 300;
+            margin-bottom: 10px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .footer-copyright {
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-layer" id="bgLayer"></div>
+
+    <div class="logo-container">
+        <img src="logo.png" alt="Interior Art Logo" class="logo-img">
+        <h1 class="brand-name">INTERIOR ART</h1>
+        <div class="divider-dot">
+            <div class="dot"></div>
+        </div>
+        <p class="tagline">We Design Spaces That Live</p>
+    </div>
+
+    <div class="links-container">
+        <a href="#" class="link-button">
+            <i class="fa-solid fa-globe icon"></i>
+            <div class="text-content">
+                <span class="title">Website &mdash; Coming Soon</span>
+                <span class="subtitle">About / Services / Vision / Portfolio</span>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+        </a>
+        
+        <a href="interiorart.syria@gmail.com" class="link-button">
+            <i class="fa-regular fa-envelope icon"></i>
+            <div class="text-content">
+                <span class="title">Email Us</span>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+        </a>
+
+        <a href="https://www.instagram.com/interiorart963?igsh=ZzN5Yzh1NTNkcm96" class="link-button">
+            <i class="fa-brands fa-instagram icon"></i>
+            <div class="text-content">
+                <span class="title">Instagram</span>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+        </a>
+
+        <a href="#" class="link-button">
+            <i class="fa-brands fa-facebook-f icon"></i>
+            <div class="text-content">
+                <span class="title">Facebook</span>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+        </a>
+
+        <a href="https://wa.me/963940855677" class="link-button">
+            <i class="fa-brands fa-whatsapp icon"></i>
+            <div class="text-content">
+                <span class="title">WhatsApp</span>
+                <span class="subtitle">Request a Consultation</span>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+        </a>
+
+        <a href="tel:+963940855677" class="link-button">
+            <i class="fa-solid fa-phone icon"></i>
+            <div class="text-content">
+                <span class="title">Call Us</span>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+        </a>
+
+        <a href="tel:+963112245222" class="link-button">
+            <i class="fa-solid fa-tty icon"></i> 
+            <div class="text-content">
+                <span class="title">Telephone</span>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+        </a>
+
+        <a href="https://maps.app.goo.gl/ttcKnQ11WLE7NnFSA" class="link-button">
+            <i class="fa-solid fa-location-dot icon"></i>
+            <div class="text-content">
+                <span class="title">Almarjeh,Damascus,Syria</span>
+                <span class="subtitle">Google Maps</span>
+            </div>
+            <i class="fa-solid fa-chevron-right arrow"></i>
+        </a>
+    </div>
+
+    <div class="footer-divider">
+        <img src="logo.png" alt="A" class="footer-logo-small">
+    </div>
+
+    <div class="social-footer">
+        <a href="https://www.instagram.com/interiorart963?igsh=ZzN5Yzh1NTNkcm96" class="social-circle"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-circle"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://wa.me/963940855677" class="social-circle"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="tel:+963940855677" class="social-circle"><i class="fa-solid fa-phone"></i></a>
+    </div>
+
+    <h3 class="footer-brand">INTERIOR ART</h3>
+    <p class="footer-copyright">ALL RIGHTS RESERVED &copy; 2026</p>
+
+    <script>
+        document.addEventListener('mousemove', function(e) {
+            const bg = document.getElementById('bgLayer');
+            const moveX = (e.clientX / window.innerWidth - 0.5) * 30; 
+            const moveY = (e.clientY / window.innerHeight - 0.5) * 30; 
+            
+            bg.style.transform = `translate(${-moveX}px, ${-moveY}px)`;
+        });
+    </script>
+</body>
+</html>
